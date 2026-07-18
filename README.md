@@ -20,8 +20,9 @@ We are also (later) going to use this repo to understand the basics of formal ve
     -   This will install `forge`, `cast`, and `anvil`
     -   You can test you've installed them right by running `forge --version` and get an output like: `forge 0.2.0 (f016135 2022-07-04T00:15:02.930499Z)`
     -   To get the latest of each, just run `foundryup`
--   [Huff Compiler](https://docs.huff.sh/get-started/installing/)
-    -   You'll know you've done it right if you can run `huffc --version` and get an output like: `huffc 0.2.0`
+-   [Huff Compiler (Huff-Neo)](https://huff-neo.rs/)
+    -   > 🚨 **Security Note:** The original `huff.sh` domain is compromised. Please use the community-maintained **Huff-Neo** documentation linked above to securely install the compiler.
+    -   You'll know you've done it right if you can run `hnc --version` and get an output like: `hnc 1.5.16 (rev: 4e0a27e0)`
 -   [Solidity Compiler](https://docs.soliditylang.org/en/latest/installing-solidity.html)
     -   You'll know you've done it right if you can run `solc --verison` and get an output like:
     -   `solc, the solidity compiler commandline interface Version: 0.8.15+commit.e14f2714.Darwin.appleclan`
@@ -54,7 +55,7 @@ To get the raw bytecode of each contract manually:
 To get the exact same as what I get, you'll need to use solc version `Version: 0.8.20+commit.a1b79de6.Darwin.appleclang`. 
 
 ```
-huffc src/huff/HorseStore.huff -b
+hnc src/huff/HorseStore.huff -b
 solc --strict-assembly --optimize --optimize-runs 20000 yul/HorseStoreYul.yul --bin | grep 60 
 solc --optimize --optimize-runs 20000 src/HorseStore.sol --bin | grep 60 
 solc --optimize --optimize-runs 20000 src/HorseStoreYul.sol --bin | grep 60 
